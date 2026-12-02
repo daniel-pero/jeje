@@ -1,0 +1,61 @@
+
+/* =====================================
+   CAMPOS DE DATOS DEL CLIENTE
+===================================== */
+
+.grupo-campo input[type="text"],
+.grupo-campo input[type="tel"],
+.grupo-campo input[type="email"] {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--Gris);
+    border: 1px solid rgba(136, 140, 137, 0.4);
+    border-radius: 6px;
+    color: var(--Blanco);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.grupo-campo input[type="text"]:focus,
+.grupo-campo input[type="tel"]:focus,
+.grupo-campo input[type="email"]:focus {
+    border-color: var(--Dorado);
+}
+
+.grupo-campo input::placeholder {
+    color: var(--GrisClaro);
+}
+
+.boton-confirmar:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.mensaje-cita {
+    display: none;
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mensaje-cita.exito,
+.mensaje-cita.error {
+    display: block;
+}
+
+.mensaje-cita.exito {
+    color: #b8e6c1;
+    background-color: rgba(45, 125, 65, 0.16);
+    border: 1px solid rgba(100, 190, 120, 0.4);
+}
+
+.mensaje-cita.error {
+    color: #ffb8b8;
+    background-color: rgba(160, 45, 45, 0.16);
+    border: 1px solid rgba(220, 100, 100, 0.4);
+}

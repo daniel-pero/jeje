@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../styp.css">
+    <link rel="stylesheet" href="citas.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <title>Agendar cita</title>
+</head>
+
+<body class="pagina-calendario">
+    <header>
+        <h1>ESTILO</h1>
+        <nav>
+            <a href="../citas/index.html">INICIO</a>
+            <a href="../ListaCabello/index.html">SERVICIOS</a>
+            <a href="../citas/index.html">NOSOTROS</a>
+            <a href="../citas/index.html">CONTACTO</a>
+        </nav>
+    </header>
+
+    <main class="contenedor-calendario">
+        <section class="encabezado-calendario">
+            <span class="etiqueta">EL ÚLTIMO PASO</span>
+            <h2>PERSONALIZA TU CITA</h2>
+            <p>Tu estilo ya está elegido, ahora selecciona el día y horario para visitarnos.</p>
+            <div class="linea"></div>
+        </section>
+
+        <div class="contenido-calendario">
+            <section class="seccion-corte">
+                <h3>TU CORTE SELECCIONADO</h3>
+                <div class="tarjeta-corte">
+                    <div class="imagen-corte">
+                        <img id="imagenCorte" src="" alt="Corte seleccionado">
+                    </div>
+                    <div class="datos-corte">
+                        <span class="etiqueta">TU ESTILO</span>
+                        <h2 id="nombreCorte">Cargando...</h2>
+                        <div class="linea"></div>
+                        <p id="estiloCorte"></p>
+                        <p id="generoCorte"></p>
+                        <p id="largoCorte"></p>
+                        <p id="mantenimientoCorte"></p>
+                        <p><strong>Precio: $120 MXN</strong></p>
+                    </div>
+                </div>
+                <a href="../ListaCabello/index.html" class="volver">← Cambiar mi corte</a>
+            </section>
+
+            <section class="seccion-reserva">
+                <h3>AGENDA TU VISITA</h3>
+                <p class="descripcion">Completa tus datos y selecciona la fecha y el horario de tu preferencia.</p>
+
+                <form id="formularioCita">
+                    <div class="grupo-campo">
+                        <label for="nombreCliente">NOMBRE COMPLETO</label>
+                        <input type="text" id="nombreCliente" name="nombre" maxlength="120"
+                               placeholder="Escribe tu nombre completo" autocomplete="name" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="telefonoCliente">TELÉFONO</label>
+                        <input type="tel" id="telefonoCliente" name="telefono" maxlength="20"
+                               placeholder="Ej. 2221234567" autocomplete="tel"
+                               pattern="[0-9+\-\s()]{10,20}" required>
+                        <span class="ayuda">Usaremos tu teléfono para identificar tu reservación.</span>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="correoCliente">CORREO ELECTRÓNICO (OPCIONAL)</label>
+                        <input type="email" id="correoCliente" name="correo" maxlength="150"
+                               placeholder="Ej. correo@gmail.com" autocomplete="email">
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="fecha">FECHA DE TU CITA</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                        <span class="ayuda">Selecciona el día que deseas visitarnos.</span>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label>HORARIOS DISPONIBLES</label>
+                        <span class="ayuda">Elige el horario que mejor te convenga.</span>
+                        <div class="contenedor-horarios" id="horarios">
+                            <button type="button" class="horario" data-hora="09:00">09:00 AM</button>
+                            <button type="button" class="horario" data-hora="10:00">10:00 AM</button>
+                            <button type="button" class="horario" data-hora="11:00">11:00 AM</button>
+                            <button type="button" class="horario" data-hora="12:00">12:00 PM</button>
+                            <button type="button" class="horario" data-hora="13:00">01:00 PM</button>
+                            <button type="button" class="horario" data-hora="14:00">02:00 PM</button>
+                            <button type="button" class="horario" data-hora="15:00">03:00 PM</button>
+                            <button type="button" class="horario" data-hora="16:00">04:00 PM</button>
+                            <button type="button" class="horario" data-hora="17:00">05:00 PM</button>
+                            <button type="button" class="horario" data-hora="18:00">06:00 PM</button>
+                        </div>
+                        <input type="hidden" id="hora" name="hora" required>
+                    </div>
+
+                    <div class="resumen-cita">
+                        <h3>RESUMEN DE TU CITA</h3>
+                        <div class="dato-resumen">
+                            <span>Corte elegido</span>
+                            <strong id="resumenCorte">Sin seleccionar</strong>
+                        </div>
+                        <div class="dato-resumen">
+                            <span>Precio</span>
+                            <strong>$120.00 MXN</strong>
+                        </div>
+                        <div class="dato-resumen">
+                            <span>Fecha</span>
+                            <strong id="resumenFecha">Sin seleccionar</strong>
+                        </div>
+                        <div class="dato-resumen">
+                            <span>Horario</span>
+                            <strong id="resumenHora">Sin seleccionar</strong>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="boton-confirmar" id="confirmarCita">
+                        CONFIRMAR MI CITA <span>→</span>
+                    </button>
+
+                    <p class="nota-confirmacion">
+                        Tu cita quedará registrada como pendiente y el establecimiento podrá confirmarla.
+                    </p>
+                    <p id="mensajeCita" class="mensaje-cita" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer-calendario">
+        <h2>ESTILO</h2>
+        <p>NUESTRO ESTILO MASCULINO</p>
+        <span>© 2026 ESTILO. Todos los derechos reservados.</span>
+    </footer>
+
+    <script>
+        // Recuperar el corte seleccionado desde localStorage.
+        const datos = localStorage.getItem("corteSeleccionado");
+        let corte = null;
+
+        if (datos) {
+            try {
+                corte = JSON.parse(datos);
+            } catch (error) {
+                corte = null;
+            }
+        }
+
+        const imagen = document.getElementById("imagenCorte");
+        const nombreCorte = document.getElementById("nombreCorte");
+        const formulario = document.getElementById("formularioCita");
+        const campoFecha = document.getElementById("fecha");
+        const campoHora = document.getElementById("hora");
+        const mensaje = document.getElementById("mensajeCita");
+        const botonConfirmar = document.getElementById("confirmarCita");
+
+        if (corte && corte.nombre) {
+            nombreCorte.textContent = corte.nombre;
+            document.getElementById("estiloCorte").textContent =
+                "Estilo: " + (corte.estilo || "No especificado");
+            document.getElementById("generoCorte").textContent =
+                "Género: " + (corte.genero || "No especificado");
+            document.getElementById("largoCorte").textContent =
+                "Largo: " + (corte.largoTexto || corte.largo || "No especificado");
+            document.getElementById("mantenimientoCorte").textContent =
+                "Mantenimiento: " + (corte.mantenimiento || "No especificado");
+            document.getElementById("resumenCorte").textContent = corte.nombre;
+
+            if (corte.imagen) {
+                imagen.src = new URL(corte.imagen, window.location.href).href;
+            } else {
+                imagen.alt = "Imagen no disponible";
+            }
+            imagen.onerror = function () {
+                this.alt = "No se encontró la imagen del corte";
+            };
+        } else {
+            formulario.hidden = true;
+            document.querySelector(".seccion-reserva").innerHTML =
+                '<h3>NO HAY UN CORTE SELECCIONADO</h3>' +
+                '<p>Primero debes elegir un corte de nuestro catálogo.</p>' +
+                '<a href="../ListaCabello/index.html" class="volver">← Volver al catálogo</a>';
+            document.querySelector(".seccion-corte").insertAdjacentHTML(
+                "beforeend",
+                '<p class="ayuda">No se encontró un corte seleccionado.</p>'
+            );
+        }
+
+        // Configurar fecha mínima: hoy.
+        const hoy = new Date();
+        const fechaActual = hoy.getFullYear() + "-" +
+            String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
+            String(hoy.getDate()).padStart(2, "0");
+        campoFecha.min = fechaActual;
+
+        campoFecha.addEventListener("change", function () {
+            if (this.value) {
+                const [anio, mes, dia] = this.value.split("-");
+                document.getElementById("resumenFecha").textContent =
+                    dia + "/" + mes + "/" + anio;
+            } else {
+                document.getElementById("resumenFecha").textContent = "Sin seleccionar";
+            }
+        });
+
+        // Seleccionar horario.
+        document.querySelectorAll(".horario").forEach((boton) => {
+            boton.addEventListener("click", function () {
+                document.querySelectorAll(".horario").forEach((elemento) => {
+                    elemento.classList.remove("seleccionado");
+                });
+
+                this.classList.add("seleccionado");
+                campoHora.value = this.dataset.hora;
+                document.getElementById("resumenHora").textContent = this.textContent.trim();
+            });
+        });
+
+        // Enviar los datos al archivo PHP.
+        formulario.addEventListener("submit", async function (evento) {
+            evento.preventDefault();
+            mensaje.textContent = "";
+            mensaje.className = "mensaje-cita";
+
+            if (!corte || !corte.nombre) {
+                mensaje.textContent = "Primero selecciona un corte.";
+                mensaje.classList.add("error");
+                return;
+            }
+
+            if (!campoHora.value) {
+                mensaje.textContent = "Selecciona un horario para tu cita.";
+                mensaje.classList.add("error");
+                return;
+            }
+
+            const datosFormulario = new FormData(formulario);
+            datosFormulario.append("corte", corte.nombre);
+
+            botonConfirmar.disabled = true;
+            botonConfirmar.textContent = "GUARDANDO CITA...";
+
+            try {
+                const respuesta = await fetch("guardar_cita.php", {
+                    method: "POST",
+                    body: datosFormulario
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok || !resultado.exito) {
+                    throw new Error(resultado.mensaje || "No se pudo guardar la cita.");
+                }
+
+                mensaje.textContent = resultado.mensaje;
+                mensaje.classList.add("exito");
+                formulario.reset();
+
+                document.querySelectorAll(".horario").forEach((elemento) => {
+                    elemento.classList.remove("seleccionado");
+                });
+
+                campoHora.value = "";
+                document.getElementById("resumenFecha").textContent = "Sin seleccionar";
+                document.getElementById("resumenHora").textContent = "Sin seleccionar";
+            } catch (error) {
+                mensaje.textContent = error.message;
+                mensaje.classList.add("error");
+            } finally {
+                botonConfirmar.disabled = false;
+                botonConfirmar.innerHTML = 'CONFIRMAR MI CITA <span>→</span>';
+            }
+        });
+    </script>
+</body>
+</html>

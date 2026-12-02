@@ -1,0 +1,7 @@
+body {
+    margin: 0;
+    padding: 30px;
+    color: #ffffff;
+    background-color: var(--Grafico);
+font-family: 'Cinzel', serif;
+}

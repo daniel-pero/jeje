@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styp.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>Personalizar corte</title>
+</head>
+
+<body class="pagina-personalizar">
+
+    <header>
+
+    <h1>ESTILO</h1>
+
+    <nav>
+        <a href="../index.html">INICIO</a>
+        <a href="../servicios.html">SERVICIOS</a>
+        <a href="../nosotros.html">NOSOTROS</a>
+        <a href="../contacto.html">CONTACTO</a>
+    </nav>
+</header>
+
+
+    <main class="detalle-corte">
+
+        <div class="imagen-detalle">
+            <img id="imagenCorte" src="" alt="Corte seleccionado">
+        </div>
+
+        <div class="datos-detalle">
+            <span class="etiqueta">TU ESTILO</span>
+            <h2 id="nombreCorte"></h2>
+
+            <div class="linea"></div>
+
+            <p id="estiloCorte"></p>
+            <p id="generoCorte"></p>
+            <p id="largoCorte"></p>
+            <p id="mantenimientoCorte"></p>
+
+            <button class="boton-cita" onclick="window.location.href='/citas/citas.html'">
+                Personalizar mi cita →
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const datos = localStorage.getItem("corteSeleccionado");
+
+        if (datos) {
+            const corte = JSON.parse(datos);
+
+const imagen = document.getElementById("imagenCorte");
+
+imagen.src = new URL(corte.imagen, window.location.href).href;
+
+imagen.onerror = function() {
+    console.log("No se encontró la imagen:", imagen.src);
+    imagen.alt = "No se encontró la imagen del corte";
+};
+document.getElementById("estiloCorte").innerHTML =
+    '<span class="texto-fijo">Estilo:</span> <span class="texto-variable">' + corte.estilo + '</span>';
+
+document.getElementById("generoCorte").innerHTML =
+    '<span class="texto-fijo">Género:</span> <span class="texto-variable">' + corte.genero + '</span>';
+
+document.getElementById("largoCorte").innerHTML =
+    '<span class="texto-fijo">Largo:</span> <span class="texto-variable">' + (corte.largoTexto || corte.largo) + '</span>';
+
+document.getElementById("mantenimientoCorte").innerHTML =
+    '<span class="texto-fijo">Mantenimiento:</span> <span class="texto-variable">' + corte.mantenimiento + '</span>';
+        } else {
+            document.querySelector(".datos-detalle").innerHTML =
+                '<h2>No has seleccionado ningún corte</h2><a href="index.html">Volver al catálogo</a>';
+        }
+    </script>
+
+</body>
+</html>

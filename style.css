@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+        font-family: Georgia, serif;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    color: var(--Dorado);
+        font-family: Georgia, serif;
+    position: relative;
+    background: var(--Grafico);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url("imgs/Barberia\ FondoK.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(5px);
+    transform: scale(1.05);
+
+    z-index: -2;
+}
+header {
+    background-color: var(--Grafico);
+    color: var(--Dorado);
+
+    padding: 20px 40px;
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 5;
+}
+
+header h1 {
+    margin: 0;
+}
+nav a {
+    position: relative;
+    color: var(--Dorado);
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: var(--Dorado);
+
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--Dorado);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+h2 {
+    margin: 0 0 20px;
+    font-size: 80px;
+    text-align: center;
+    transform: translateY(100px);
+    font-family: Georgia, serif;
+    color: var(--grafico);
+    
+}
+.cuidamos {
+    display: block;
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 40px;
+    transform: translateY(130px);
+    font-family: Georgia, serif;
+    color: var(--grafico);
+}
+.agendBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;  
+    margin: 0 auto;
+    padding: 15px 30px;
+    font-size: 30px;
+    background-color: var(--GrisClaro2);
+    color: var(--Negro);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+transform: translate(-200px, -170px);
+}
+
+.calendario-icono {
+    width: 30px; 
+    height: auto;
+}
+.serviciosBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;  
+    margin: 20px auto 0;
+    padding: 15px 30px;
+    font-size: 30px;
+    background-color: var(--GrisClaro2);
+    color: var(--Negro);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+transform: translate(200px, 84px);
+}
